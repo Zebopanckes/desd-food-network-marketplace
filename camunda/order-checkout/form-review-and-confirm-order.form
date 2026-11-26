@@ -9,7 +9,7 @@
   "id": "form-review-and-confirm-order",
   "components": [
     {
-      "text": "### Review and Confirm Order\nReview the demo producer breakdown and delivery arrangements. Confirm to proceed; otherwise select amend or cancel. Start variable customerConfirmed pre-fills the checkbox but you must still submit this form.",
+      "text": "### Review and Confirm Order\nReview your basket summary, producer breakdown, and delivery or collection arrangements. Confirm to proceed to payment, or choose to amend or cancel your checkout.",
       "type": "text",
       "id": "Field_Header_Review",
       "layout": {
@@ -18,7 +18,7 @@
       }
     },
     {
-      "label": "Producer breakdown (demo)",
+      "label": "Producer and item breakdown",
       "type": "textfield",
       "id": "Field_ProducerSummary",
       "key": "producerSummary",
@@ -40,7 +40,7 @@
       }
     },
     {
-      "label": "Product",
+      "label": "Primary item",
       "type": "textfield",
       "id": "Field_ProductId_Review",
       "key": "productId",
@@ -51,7 +51,7 @@
       }
     },
     {
-      "label": "Current quantity",
+      "label": "Item quantity",
       "type": "number",
       "id": "Field_CurrentQuantity_Review",
       "key": "requestedQuantity",
@@ -62,11 +62,10 @@
       }
     },
     {
-      "label": "Delivery or Collection Arrangements Summary",
+      "label": "Delivery or collection arrangements",
       "type": "textfield",
       "id": "Field_DeliverySummary",
       "key": "deliveryArrangementsSummary",
-      "description": "Populated by Determine delivery or collection arrangements service task",
       "readonly": true,
       "layout": {
         "row": "Row_2",
@@ -78,7 +77,6 @@
       "type": "checkbox",
       "id": "Field_CustomerConfirmed",
       "key": "customerConfirmed",
-      "description": "Checked = true (routes 'Customer confirmed?' gateway to Order creation and retry)",
       "defaultValue": false,
       "layout": {
         "row": "Row_3",
@@ -90,7 +88,7 @@
       "type": "select",
       "id": "Field_CustomerDecision",
       "key": "customerDecision",
-      "description": "Only used when confirm is unchecked. Amend returns to the stock check, then to this review form.",
+      "description": "Amend returns to the stock check before showing this summary again.",
       "defaultValue": "cancel",
       "conditional": {
         "hide": "= customerConfirmed = true"
@@ -100,7 +98,7 @@
       },
       "values": [
         {
-          "label": "Amend basket (return to stock check)",
+          "label": "Amend basket",
           "value": "amend"
         },
         {
@@ -114,11 +112,11 @@
       }
     },
     {
-      "label": "New quantity",
+      "label": "Updated item quantity",
       "type": "number",
       "id": "Field_RequestedQuantity_Review",
       "key": "newRequestedQuantity",
-      "description": "The stock check runs again with this quantity before you return to this review.",
+      "description": "Stock availability will be re-checked with this quantity.",
       "decimalDigits": 0,
       "conditional": {
         "hide": "= customerConfirmed = true or customerDecision != \"amend\""
@@ -133,11 +131,11 @@
       }
     },
     {
-      "label": "Basket amendment notes (demo)",
+      "label": "Basket amendment notes",
       "type": "textfield",
       "id": "Field_ReviewAmendment",
       "key": "amendedQuantities",
-      "description": "Optional notes on the requested change.",
+      "description": "Optional notes on any requested basket changes.",
       "conditional": {
         "hide": "= customerConfirmed = true or customerDecision != \"amend\""
       },

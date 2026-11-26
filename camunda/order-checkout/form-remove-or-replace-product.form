@@ -9,7 +9,7 @@
   "id": "form-remove-or-replace-product",
   "components": [
     {
-      "text": "### Remove or Replace Unavailable Product\nSelect whether to remove the out-of-stock item from your basket or substitute it with an alternative producer product.",
+      "text": "### Remove or Replace Unavailable Product\nChoose whether to remove the unavailable item (keeping any remaining items in your basket) or replace it with an alternative local product.",
       "type": "text",
       "id": "Field_Header_Replace",
       "layout": {
@@ -29,7 +29,7 @@
       }
     },
     {
-      "label": "Unavailable product",
+      "label": "Unavailable item",
       "type": "textfield",
       "id": "Field_ProductId_Replace",
       "key": "productId",
@@ -40,18 +40,18 @@
       }
     },
     {
-      "label": "Replacement Choice",
+      "label": "Action",
       "type": "radio",
       "id": "Field_ReplacementChoice",
       "key": "replacementChoice",
       "defaultValue": "replace",
       "values": [
         {
-          "label": "Replace unavailable product with alternative",
+          "label": "Replace with an alternative product",
           "value": "replace"
         },
         {
-          "label": "Remove unavailable product from basket",
+          "label": "Remove item and continue with remaining basket",
           "value": "remove"
         }
       ],
@@ -68,14 +68,14 @@
       "type": "select",
       "id": "Field_ReplacementProductId",
       "key": "replacementProductId",
-      "description": "The stock check runs again with this product and the current quantity.",
+      "description": "Stock availability will be checked for this replacement product.",
       "values": [
         {
-          "label": "Apple box (apple-box)",
+          "label": "Organic Apple Box (apple-box)",
           "value": "apple-box"
         },
         {
-          "label": "Bread loaf (bread-loaf)",
+          "label": "Sourdough Bread Loaf (bread-loaf)",
           "value": "bread-loaf"
         }
       ],
@@ -95,7 +95,6 @@
       "type": "number",
       "id": "Field_ReplacementQuantity",
       "key": "requestedQuantity",
-      "description": "Prefilled with the current quantity. Demo stock: apple-box up to 20, bread-loaf up to 10.",
       "decimalDigits": 0,
       "conditional": {
         "hide": "= replacementChoice != \"replace\""

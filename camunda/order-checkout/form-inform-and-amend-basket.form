@@ -9,7 +9,7 @@
   "id": "form-inform-and-amend-basket",
   "components": [
     {
-      "text": "### Stock Shortage Notice — Amend Basket\nOne or more items in your basket exceed available producer stock. Amend quantities below or flag an unavailable product to remove/replace it.",
+      "text": "### Stock Shortage Notice — Amend Basket\nAn item in your basket exceeds available producer stock. Reduce the quantity below, or mark the item as unavailable to remove or replace it.",
       "type": "text",
       "id": "Field_Header_Amend",
       "layout": {
@@ -29,7 +29,7 @@
       }
     },
     {
-      "label": "Product",
+      "label": "Affected item",
       "type": "textfield",
       "id": "Field_ProductId_Amend",
       "key": "productId",
@@ -44,7 +44,7 @@
       "type": "number",
       "id": "Field_RequestedQuantity_Amend",
       "key": "requestedQuantity",
-      "description": "Prefilled with the quantity that failed the stock check. Demo stock: apple-box up to 20, bread-loaf up to 10.",
+      "description": "Enter a lower quantity to re-check stock availability.",
       "decimalDigits": 0,
       "conditional": {
         "hide": "= unavailableProduct = true"
@@ -63,18 +63,17 @@
       "type": "textfield",
       "id": "Field_AmendedQuantities",
       "key": "amendedQuantities",
-      "description": "Optional notes on the change (for example, apples: 2, sourdough: 1).",
+      "description": "Optional notes on your basket changes.",
       "layout": {
         "row": "Row_2",
         "columns": null
       }
     },
     {
-      "label": "Product is completely unavailable (remove or replace item instead)",
+      "label": "Item is completely unavailable (remove or replace instead)",
       "type": "checkbox",
       "id": "Field_UnavailableProduct",
       "key": "unavailableProduct",
-      "description": "Checked = true routes 'Unavailable product?' gateway to 'Remove or replace unavailable product'",
       "defaultValue": false,
       "layout": {
         "row": "Row_3",
