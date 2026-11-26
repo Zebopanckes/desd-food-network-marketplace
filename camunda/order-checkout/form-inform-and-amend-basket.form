@@ -3,7 +3,7 @@
   "executionPlatformVersion": "8.9.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "64767e4"
+    "version": "4c2418b"
   },
   "schemaVersion": 16,
   "id": "form-inform-and-amend-basket",
