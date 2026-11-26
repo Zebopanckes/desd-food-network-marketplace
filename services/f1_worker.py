@@ -3,8 +3,8 @@
 Handles all automated service and send tasks in:
   camunda/order-checkout/functionality-1-order-and-checkout.bpmn
 
-Supports both multi-item baskets (`basketItems`) and single-item inputs
-(`productId` + `requestedQuantity`) so it stays compatible with the DMN and forms.
+Defaults to local Camunda 8 Run (localhost:26500, no API keys required).
+Set LOCAL_MODE=false in .env to connect to Camunda 8 SaaS instead.
 """
 
 import asyncio
@@ -14,7 +14,12 @@ import uuid
 from typing import Any
 
 from dotenv import load_dotenv
-from pyzeebe import Job, ZeebeWorker, create_camunda_cloud_channel
+from pyzeebe import (
+    Job,
+    ZeebeWorker,
+    create_camunda_cloud_channel,
+    create_insecure_channel,
+)
 
 load_dotenv()
 
@@ -62,13 +67,24 @@ def normalise_basket(
     return [{"productId": product_id, "requestedQuantity": max(qty, 1)}]
 
 
-async def main() -> None:
-    channel = create_camunda_cloud_channel(
+def build_channel():
+    local_mode = os.environ.get("LOCAL_MODE", "true").lower() != "false"
+    if local_mode:
+        address = os.environ.get("ZEEBE_ADDRESS", "localhost:26500")
+        logger.info("Connecting to local Camunda 8 Run at %s", address)
+        return create_insecure_channel(grpc_address=address)
+
+    logger.info("Connecting to Camunda 8 SaaS cluster %s", os.environ["ZEEBE_CLUSTER_ID"])
+    return create_camunda_cloud_channel(
         client_id=os.environ["ZEEBE_CLIENT_ID"],
         client_secret=os.environ["ZEEBE_CLIENT_SECRET"],
         cluster_id=os.environ["ZEEBE_CLUSTER_ID"],
         region=os.environ.get("ZEEBE_REGION", "bru-2"),
     )
+
+
+async def main() -> None:
+    channel = build_channel()
     worker = ZeebeWorker(channel)
 
     @worker.task(task_type="identify-producers")
