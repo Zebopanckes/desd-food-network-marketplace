@@ -145,6 +145,7 @@
         <bpmn:outgoing>Flow_1h2m8e6</bpmn:outgoing>
       </bpmn:exclusiveGateway>
       <bpmn:endEvent id="Event_0e5h9b3" name="Basket amended">
+        <bpmn:extensionElements />
         <bpmn:incoming>Flow_1h2m8e6</bpmn:incoming>
       </bpmn:endEvent>
       <bpmn:sequenceFlow id="Flow_0h1s4i8" sourceRef="Event_1s2h6t4" targetRef="Activity_1i5c8a2" />
@@ -277,6 +278,7 @@
         <bpmn:errorEventDefinition id="ErrorEventDefinition_0e2x9f7" errorRef="Error_1x9p2k4" />
       </bpmn:endEvent>
       <bpmn:endEvent id="Event_0o9e4d2" name="Marketplace order created">
+        <bpmn:extensionElements />
         <bpmn:incoming>Flow_0c7o2e9</bpmn:incoming>
       </bpmn:endEvent>
       <bpmn:sequenceFlow id="Flow_1o2s6m4" sourceRef="Event_0o1s7t3" targetRef="Activity_1r4s8t2" />
