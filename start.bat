@@ -11,8 +11,8 @@ if not exist "%PY%" (
 )
 
 echo [INFO] Starting Functionality 1 and Functionality 2 workers...
-start "F1 Worker (Order & Checkout)" cmd /k "cd /d ""%~dp0services"" && ""%PY%"" f1_worker.py"
-start "F2 Worker (Payment & Settlement)" cmd /k "cd /d ""%~dp0services"" && ""%PY%"" f2_worker.py"
+start "F1 Worker (Order & Checkout)" /D "%~dp0services" cmd /k .venv\Scripts\python.exe f1_worker.py
+start "F2 Worker (Payment & Settlement)" /D "%~dp0services" cmd /k .venv\Scripts\python.exe f2_worker.py
 
 echo [INFO] Opening Camunda Operate and Tasklist...
 start "" "http://localhost:8080/operate"
