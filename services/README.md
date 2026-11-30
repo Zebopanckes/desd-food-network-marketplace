@@ -52,3 +52,96 @@ Open **Operate** (`http://localhost:8080/operate`) to monitor instances and **Ta
 
 ## Functionality 2: Payment Processing
 
+### Run the Python Worker
+
+```bash 
+cd services
+# Windows: .venv\Scripts\activate
+#macOS/Linux: source .venv/bin/activate
+
+python f2_worker.py
+```
+
+
+
+By default, f2_worker.py connects to local Camunda 8 Run (localhost:26500). Keep f1_worker.py running alongside it to handle stock reservation releases.
+
+Trigger a Payment (Separate Terminal)
+
+Because Functionality 2 starts with a Message Start Event (Payment requested), trigger instances with start_payment.py:
+
+
+
+
+```bash
+cd services
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+
+# Happy path
+python start_payment.py
+
+# Declined payment (untick retry to cancel)
+python start_payment.py --payment decline
+
+# Payment failure followed by successful retry
+python start_payment.py --payment decline-once
+
+# Payment service unavailable (2-minute timeout)
+python start_payment.py --payment unavailable
+
+# Producer notification failure and successful retry
+python start_payment.py --notification fail-once
+
+# Producer notification failure requiring manual follow-up
+python start_payment.py --notification fail
+```
+
+
+
+Open Operate (http://localhost:8080/operate) to monitor process instances and Tasklist (http://localhost:8080/tasklist) to complete payment retry or cancellation forms (demo / demo).
+
+Test Weekly Settlements
+
+Stop the F2 worker and select a settlement scenario before restarting it (Windows PowerShell):
+
+
+
+```bash
+# Happy path
+$env:SETTLEMENT_SCENARIO = "success"
+
+# Settlement failure followed by successful retry
+$env:SETTLEMENT_SCENARIO = "fail-once"
+
+# Settlement failure requiring manual follow-up
+$env:SETTLEMENT_SCENARIO = "fail"
+```
+
+
+
+Restart the F2 worker and trigger a successful payment using start_payment.py to create a pending settlement.
+
+In Desktop Modeler, temporarily change the Weekly settlement due timer from R/P7D to R1/PT30S and redeploy. Use a different temporary timer value for subsequent tests to trigger a new deployment.
+
+Open Tasklist (http://localhost:8080/tasklist) to complete the failed settlement review form and select whether to retry or require manual follow-up.
+
+Open Operate (http://localhost:8080/operate) to verify that the process reaches the correct end event. Enable Completed instances to view finished processes.
+
+Reset After Testing
+
+Restore the weekly settlement timer to R/P7D and redeploy.
+
+Reset $env:SETTLEMENT_SCENARIO = "success" before restarting the worker.
+
+Note: Pending settlements are currently stored in memory and are cleared when the F2 worker restarts.
+
+Windows PowerShell Alternative
+
+If virtual environment activation is blocked, run the scripts directly:
+
+
+```bash
+.\.venv\Scripts\python.exe f2_worker.py
+.\.venv\Scripts\python.exe start_payment.py
+```

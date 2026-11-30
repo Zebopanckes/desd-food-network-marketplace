@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="64767e4" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:error id="Error_0p8n3f2" name="ProducerNotificationFailed" errorCode="ERR_PRODUCER_NOTIFY" />
   <bpmn:message id="Message_1p7r3m9" name="Payment requested" />
   <bpmn:message id="Message_0p4r9s2" name="Payment result">
@@ -97,19 +97,21 @@
       <bpmn:documentation>Receives the checkout Message Send connector payload, including orderId, paymentAmount, basket/customer identifiers and producer sub-orders. Starting independently with empty variables applies demo defaults.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:ioMapping>
-          <zeebe:output source="= if orderId != null and string(orderId) != &quot;&quot; then string(orderId) else &quot;ORD-1001&quot;" target="orderId" />
-          <zeebe:output source="= if basketId != null and string(basketId) != &quot;&quot; then string(basketId) else &quot;BASKET-1001&quot;" target="basketId" />
-          <zeebe:output source="= if customerId != null and string(customerId) != &quot;&quot; then string(customerId) else &quot;CUST-001&quot;" target="customerId" />
-          <zeebe:output source="= if productId != null and string(productId) != &quot;&quot; then string(productId) else &quot;apple-box&quot;" target="productId" />
+          <zeebe:output source="= if orderId != null and string(orderId) != &#34;&#34; then string(orderId) else &#34;ORD-1001&#34;" target="orderId" />
+          <zeebe:output source="= if basketId != null and string(basketId) != &#34;&#34; then string(basketId) else &#34;BASKET-1001&#34;" target="basketId" />
+          <zeebe:output source="= if customerId != null and string(customerId) != &#34;&#34; then string(customerId) else &#34;CUST-001&#34;" target="customerId" />
+          <zeebe:output source="= if productId != null and string(productId) != &#34;&#34; then string(productId) else &#34;apple-box&#34;" target="productId" />
           <zeebe:output source="= if requestedQuantity instance of number then requestedQuantity else if requestedQuantity != null and number(string(requestedQuantity)) != null then number(string(requestedQuantity)) else 5" target="requestedQuantity" />
-          <zeebe:output source="= if paymentAmount instance of number and paymentAmount &gt; 0 then paymentAmount else if paymentAmount != null and number(string(paymentAmount)) != null and number(string(paymentAmount)) &gt; 0 then number(string(paymentAmount)) else 18.5" target="paymentAmount" />
-          <zeebe:output source="= if orderProducers != null and count(orderProducers) &gt; 0 then orderProducers else [&quot;hillside-farm&quot;, &quot;bristol-bakery&quot;]" target="orderProducers" />
-          <zeebe:output source="= if producerSubOrders != null then producerSubOrders else [{ producerId: &quot;hillside-farm&quot;, orderId: &quot;ORD-1001&quot;, status: &quot;CREATED&quot; }, { producerId: &quot;bristol-bakery&quot;, orderId: &quot;ORD-1001&quot;, status: &quot;CREATED&quot; }]" target="producerSubOrders" />
-          <zeebe:output source="= if producerSummary != null then producerSummary else &quot;Hillside Farm: apple-box (12.50 GBP); Bristol Bakery: bread-loaf (6.00 GBP)&quot;" target="producerSummary" />
-          <zeebe:output source="= if deliveryArrangementsSummary != null then deliveryArrangementsSummary else &quot;Hillside Farm: home delivery Thursday; Bristol Bakery: collection Friday&quot;" target="deliveryArrangementsSummary" />
+          <zeebe:output source="= if paymentAmount instance of number and paymentAmount &#62; 0 then paymentAmount else if paymentAmount != null and number(string(paymentAmount)) != null and number(string(paymentAmount)) &#62; 0 then number(string(paymentAmount)) else 18.5" target="paymentAmount" />
+          <zeebe:output source="= if orderProducers != null and count(orderProducers) &#62; 0 then orderProducers else [&#34;hillside-farm&#34;, &#34;bristol-bakery&#34;]" target="orderProducers" />
+          <zeebe:output source="= if producerSubOrders != null then producerSubOrders else [{ producerId: &#34;hillside-farm&#34;, orderId: &#34;ORD-1001&#34;, status: &#34;CREATED&#34; }, { producerId: &#34;bristol-bakery&#34;, orderId: &#34;ORD-1001&#34;, status: &#34;CREATED&#34; }]" target="producerSubOrders" />
+          <zeebe:output source="= if producerSummary != null then producerSummary else &#34;Hillside Farm: apple-box (12.50 GBP); Bristol Bakery: bread-loaf (6.00 GBP)&#34;" target="producerSummary" />
+          <zeebe:output source="= if deliveryArrangementsSummary != null then deliveryArrangementsSummary else &#34;Hillside Farm: home delivery Thursday; Bristol Bakery: collection Friday&#34;" target="deliveryArrangementsSummary" />
+          <zeebe:output source="=if paymentScenario = null then &#34;success&#34; else paymentScenario" target="paymentScenario" />
+          <zeebe:output source="=if notificationScenario = null then &#34;success&#34; else notificationScenario" target="notificationScenario" />
         </zeebe:ioMapping>
         <zeebe:properties>
-          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &quot;orderId&quot;: &quot;ORD-1001&quot;, &quot;basketId&quot;: &quot;BASKET-1001&quot;, &quot;customerId&quot;: &quot;CUST-001&quot;, &quot;paymentAmount&quot;: 18.5, &quot;orderProducers&quot;: [&quot;hillside-farm&quot;, &quot;bristol-bakery&quot;] }" />
+          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &#34;orderId&#34;: &#34;ORD-1001&#34;, &#34;basketId&#34;: &#34;BASKET-1001&#34;, &#34;customerId&#34;: &#34;CUST-001&#34;, &#34;paymentAmount&#34;: 18.5, &#34;orderProducers&#34;: [&#34;hillside-farm&#34;, &#34;bristol-bakery&#34;] }" />
         </zeebe:properties>
       </bpmn:extensionElements>
       <bpmn:outgoing>Flow_0f9ee59</bpmn:outgoing>
@@ -125,9 +127,9 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="send-payment-request" retries="3" />
         <zeebe:ioMapping>
-          <zeebe:input source="= assert(orderId, orderId != null and string(orderId) != &quot;&quot;, &quot;Payment request requires a non-empty orderId&quot;)" target="orderId" />
+          <zeebe:input source="= assert(orderId, orderId != null and string(orderId) != &#34;&#34;, &#34;Payment request requires a non-empty orderId&#34;)" target="orderId" />
           <zeebe:input source="= if paymentRetryCount = null then 0 else paymentRetryCount" target="paymentRetryCount" />
-          <zeebe:input source="= &quot;PAY-&quot; + string(orderId) + &quot;-&quot; + string(paymentRetryCount + 1)" target="paymentRequestId" />
+          <zeebe:input source="= &#34;PAY-&#34; + string(orderId) + &#34;-&#34; + string(paymentRetryCount + 1)" target="paymentRequestId" />
           <zeebe:output source="= paymentRetryCount" target="paymentRetryCount" />
           <zeebe:output source="= paymentRequestId" target="paymentRequestId" />
           <zeebe:output source="= null" target="paymentSuccessful" />
@@ -146,12 +148,12 @@
     <bpmn:intermediateCatchEvent id="Event_0w68vfx" name="Payment result received">
       <bpmn:extensionElements>
         <zeebe:ioMapping>
-          <zeebe:output source="= assert(string(paymentSuccessful), list contains([&quot;true&quot;, &quot;false&quot;], string(paymentSuccessful)), &quot;Payment result must include paymentSuccessful: true or false&quot;) = &quot;true&quot;" target="paymentSuccessful" />
+          <zeebe:output source="= assert(string(paymentSuccessful), list contains([&#34;true&#34;, &#34;false&#34;], string(paymentSuccessful)), &#34;Payment result must include paymentSuccessful: true or false&#34;) = &#34;true&#34;" target="paymentSuccessful" />
           <zeebe:output source="= paymentReference" target="paymentReference" />
           <zeebe:output source="= paymentFailureReason" target="paymentFailureReason" />
         </zeebe:ioMapping>
         <zeebe:properties>
-          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &quot;paymentSuccessful&quot;: true, &quot;paymentReference&quot;: &quot;TXN-5001&quot; }" />
+          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &#34;paymentSuccessful&#34;: true, &#34;paymentReference&#34;: &#34;TXN-5001&#34; }" />
         </zeebe:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_045z480</bpmn:incoming>
@@ -168,7 +170,7 @@
         <zeebe:taskDefinition type="notify-customer-payment-decline" retries="3" />
         <zeebe:ioMapping>
           <zeebe:output source="= paymentRetryCount + 1" target="paymentRetryCount" />
-          <zeebe:output source="= if paymentFailureReason = null then &quot;Payment declined by the payment service&quot; else paymentFailureReason" target="paymentFailureReason" />
+          <zeebe:output source="= if paymentFailureReason = null then &#34;Payment declined by the payment service&#34; else paymentFailureReason" target="paymentFailureReason" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1evabmh</bpmn:incoming>
@@ -186,7 +188,7 @@
         <zeebe:taskDefinition type="record-payment-service-unavailable" retries="3" />
         <zeebe:ioMapping>
           <zeebe:output source="= paymentRetryCount + 1" target="paymentRetryCount" />
-          <zeebe:output source="= &quot;No response from the payment service within 2 minutes&quot;" target="paymentFailureReason" />
+          <zeebe:output source="= &#34;No response from the payment service within 2 minutes&#34;" target="paymentFailureReason" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_037fgi1</bpmn:incoming>
@@ -210,7 +212,7 @@
         <zeebe:formDefinition formId="form-retry-or-cancel-payment" />
         <zeebe:ioMapping>
           <zeebe:input source="= false" target="retryPayment" />
-          <zeebe:output source="= retryPayment = true and paymentRetryCount &lt; 3" target="retryPayment" />
+          <zeebe:output source="= retryPayment = true and paymentRetryCount &#60; 3" target="retryPayment" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1649jwv</bpmn:incoming>
@@ -270,7 +272,7 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="notify-producers" retries="3" />
         <zeebe:ioMapping>
-          <zeebe:output source="= &quot;SENT&quot;" target="producerNotificationStatus" />
+          <zeebe:output source="= &#34;SENT&#34;" target="producerNotificationStatus" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1di5q7x</bpmn:incoming>
@@ -291,7 +293,7 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="retry-producer-notification" retries="3" />
         <zeebe:ioMapping>
-          <zeebe:output source="= &quot;SENT_ON_RETRY&quot;" target="producerNotificationStatus" />
+          <zeebe:output source="= &#34;SENT_ON_RETRY&#34;" target="producerNotificationStatus" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_17gvn4p</bpmn:incoming>
@@ -305,7 +307,7 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="flag-producer-notification-followup" retries="3" />
         <zeebe:ioMapping>
-          <zeebe:output source="= &quot;MANUAL_FOLLOWUP_REQUIRED&quot;" target="producerNotificationStatus" />
+          <zeebe:output source="= &#34;MANUAL_FOLLOWUP_REQUIRED&#34;" target="producerNotificationStatus" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0r7n2m5</bpmn:incoming>
@@ -326,10 +328,10 @@
     </bpmn:scriptTask>
     <bpmn:scriptTask id="Activity_0a8ae8l" name="Calculate producer allocation">
       <bpmn:extensionElements>
-        <zeebe:script expression="= { netTotal: round half up((if paymentAmount instance of number then paymentAmount else 18.5) - commissionAmount, 2), producerCount: if orderProducers != null and count(orderProducers) &gt; 0 then count(orderProducers) else 1 }" resultVariable="allocationSummary" />
+        <zeebe:script expression="= { netTotal: round half up((if paymentAmount instance of number then paymentAmount else 18.5) - commissionAmount, 2), producerCount: if orderProducers != null and count(orderProducers) &#62; 0 then count(orderProducers) else 1 }" resultVariable="allocationSummary" />
         <zeebe:ioMapping>
           <zeebe:output source="= allocationSummary.netTotal" target="producerNetTotal" />
-          <zeebe:output source="= if orderProducers != null and count(orderProducers) &gt; 0 then for i in 1..count(orderProducers) return { producerId: orderProducers[i], netShare: if i &lt; count(orderProducers) then round half up(allocationSummary.netTotal / allocationSummary.producerCount, 2) else round half up(allocationSummary.netTotal - round half up(allocationSummary.netTotal / allocationSummary.producerCount, 2) * (allocationSummary.producerCount - 1), 2) } else [{ producerId: &quot;default-producer&quot;, netShare: allocationSummary.netTotal }]" target="producerAllocations" />
+          <zeebe:output source="= if orderProducers != null and count(orderProducers) &#62; 0 then for i in 1..count(orderProducers) return { producerId: orderProducers[i], netShare: if i &#60; count(orderProducers) then round half up(allocationSummary.netTotal / allocationSummary.producerCount, 2) else round half up(allocationSummary.netTotal - round half up(allocationSummary.netTotal / allocationSummary.producerCount, 2) * (allocationSummary.producerCount - 1), 2) } else [{ producerId: &#34;default-producer&#34;, netShare: allocationSummary.netTotal }]" target="producerAllocations" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0hsy971</bpmn:incoming>
@@ -340,10 +342,10 @@
         <zeebe:taskDefinition type="record-pending-settlements" retries="3" />
         <zeebe:ioMapping>
           <zeebe:output source="= true" target="pendingSettlementRecorded" />
-          <zeebe:output source="= &quot;PENDING_WEEKLY_SETTLEMENT&quot;" target="settlementStatus" />
+          <zeebe:output source="= &#34;PENDING_WEEKLY_SETTLEMENT&#34;" target="settlementStatus" />
         </zeebe:ioMapping>
         <zeebe:properties>
-          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &quot;pendingSettlementRecorded&quot;: true }" />
+          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &#34;pendingSettlementRecorded&#34;: true }" />
         </zeebe:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0ao56xm</bpmn:incoming>
@@ -357,11 +359,11 @@
         <zeebe:taskDefinition type="retrieve-pending-settlements" retries="3" />
         <zeebe:ioMapping>
           <zeebe:output source="= 0" target="settlementRetryCount" />
-          <zeebe:output source="= if pendingSettlementsFound = false or string(pendingSettlementsFound) = &quot;false&quot; then false else true" target="pendingSettlementsFound" />
-          <zeebe:output source="= if settlementBatchId != null and string(settlementBatchId) != &quot;&quot; then string(settlementBatchId) else &quot;SETTLEMENT-2026-W47&quot;" target="settlementBatchId" />
+          <zeebe:output source="= if pendingSettlementsFound = false or string(pendingSettlementsFound) = &#34;false&#34; then false else true" target="pendingSettlementsFound" />
+          <zeebe:output source="= if settlementBatchId != null and string(settlementBatchId) != &#34;&#34; then string(settlementBatchId) else &#34;SETTLEMENT-2026-W47&#34;" target="settlementBatchId" />
         </zeebe:ioMapping>
         <zeebe:properties>
-          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &quot;pendingSettlementsFound&quot;: true, &quot;settlementBatchId&quot;: &quot;SETTLEMENT-2026-W47&quot; }" />
+          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &#34;pendingSettlementsFound&#34;: true, &#34;settlementBatchId&#34;: &#34;SETTLEMENT-2026-W47&#34; }" />
         </zeebe:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_12nhqmj</bpmn:incoming>
@@ -380,9 +382,9 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="initiate-weekly-settlements" retries="3" />
         <zeebe:ioMapping>
-          <zeebe:input source="= assert(settlementBatchId, settlementBatchId != null and string(settlementBatchId) != &quot;&quot;, &quot;Settlement request requires a non-empty settlementBatchId&quot;)" target="settlementBatchId" />
+          <zeebe:input source="= assert(settlementBatchId, settlementBatchId != null and string(settlementBatchId) != &#34;&#34;, &#34;Settlement request requires a non-empty settlementBatchId&#34;)" target="settlementBatchId" />
           <zeebe:input source="= if settlementRetryCount = null then 0 else settlementRetryCount" target="settlementRetryCount" />
-          <zeebe:input source="= &quot;SET-&quot; + string(settlementBatchId) + &quot;-&quot; + string(settlementRetryCount + 1)" target="settlementRequestId" />
+          <zeebe:input source="= &#34;SET-&#34; + string(settlementBatchId) + &#34;-&#34; + string(settlementRetryCount + 1)" target="settlementRequestId" />
           <zeebe:output source="= settlementRetryCount" target="settlementRetryCount" />
           <zeebe:output source="= settlementRequestId" target="settlementRequestId" />
           <zeebe:output source="= null" target="settlementSuccessful" />
@@ -400,11 +402,11 @@
     <bpmn:receiveTask id="Event_0opm2xd" name="Wait for settlement result" messageRef="Message_0s8r2m4">
       <bpmn:extensionElements>
         <zeebe:ioMapping>
-          <zeebe:output source="= assert(string(settlementSuccessful), list contains([&quot;true&quot;, &quot;false&quot;], string(settlementSuccessful)), &quot;Settlement result must include settlementSuccessful: true or false&quot;) = &quot;true&quot;" target="settlementSuccessful" />
+          <zeebe:output source="= assert(string(settlementSuccessful), list contains([&#34;true&#34;, &#34;false&#34;], string(settlementSuccessful)), &#34;Settlement result must include settlementSuccessful: true or false&#34;) = &#34;true&#34;" target="settlementSuccessful" />
           <zeebe:output source="= settlementFailureReason" target="settlementFailureReason" />
         </zeebe:ioMapping>
         <zeebe:properties>
-          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &quot;settlementSuccessful&quot;: true }" />
+          <zeebe:property name="camundaModeler:exampleOutputJson" value="{ &#34;settlementSuccessful&#34;: true }" />
         </zeebe:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_08vw8vc</bpmn:incoming>
@@ -426,7 +428,7 @@
         <zeebe:taskDefinition type="record-settlement-failure" retries="3" />
         <zeebe:ioMapping>
           <zeebe:output source="= settlementRetryCount + 1" target="settlementRetryCount" />
-          <zeebe:output source="= if settlementFailureReason = null then &quot;Settlement failed or no response from the payment service within 2 minutes&quot; else settlementFailureReason" target="settlementFailureReason" />
+          <zeebe:output source="= if settlementFailureReason = null then &#34;Settlement failed or no response from the payment service within 2 minutes&#34; else settlementFailureReason" target="settlementFailureReason" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_06md1wo</bpmn:incoming>
@@ -439,7 +441,7 @@
         <zeebe:formDefinition formId="form-review-failed-settlement" />
         <zeebe:ioMapping>
           <zeebe:input source="= false" target="retrySettlement" />
-          <zeebe:output source="= retrySettlement = true and settlementRetryCount &lt; 3" target="retrySettlement" />
+          <zeebe:output source="= retrySettlement = true and settlementRetryCount &#60; 3" target="retrySettlement" />
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1hdfqsg</bpmn:incoming>
@@ -454,7 +456,7 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="retry-failed-settlements" retries="3" />
         <zeebe:ioMapping>
-          <zeebe:input source="= &quot;SET-&quot; + string(settlementBatchId) + &quot;-&quot; + string(settlementRetryCount + 1)" target="settlementRequestId" />
+          <zeebe:input source="= &#34;SET-&#34; + string(settlementBatchId) + &#34;-&#34; + string(settlementRetryCount + 1)" target="settlementRequestId" />
           <zeebe:output source="= settlementRequestId" target="settlementRequestId" />
           <zeebe:output source="= null" target="settlementSuccessful" />
           <zeebe:output source="= null" target="settlementFailureReason" />
@@ -593,6 +595,7 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_11o648p_di" bpmnElement="Activity_11o648p">
         <dc:Bounds x="470" y="560" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_14ystpa_di" bpmnElement="Gateway_0ehteoe">
         <dc:Bounds x="615" y="575" width="50" height="50" />
@@ -768,22 +771,22 @@
           <dc:Bounds x="2342" y="659" width="75" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_16ewxp0_di" bpmnElement="Event_16ewxp0">
-        <dc:Bounds x="1409" y="412" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1386" y="456" width="82" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0r9n4f2_di" bpmnElement="Event_0r9n4f2">
         <dc:Bounds x="1784" y="412" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1786" y="456" width="84" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_16ewxp0_di" bpmnElement="Event_16ewxp0">
+        <dc:Bounds x="1409" y="412" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1386" y="456" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_payment_decision_timeout_di" bpmnElement="Event_payment_decision_timeout">
         <dc:Bounds x="722" y="742" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="783" y="765" width="95" height="27" />
+          <dc:Bounds x="689" y="806" width="82" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_0f9ee59_di" bpmnElement="Flow_0f9ee59">
