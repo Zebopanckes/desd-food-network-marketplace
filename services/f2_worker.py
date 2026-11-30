@@ -8,6 +8,7 @@ import logging
 import os
 import uuid
 
+from dotenv import load_dotenv
 from pyzeebe import (
     JobController,
     default_exception_handler,
@@ -15,6 +16,8 @@ from pyzeebe import (
     ZeebeClient,
     create_insecure_channel
 )
+
+load_dotenv()
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("f2-worker")
@@ -44,8 +47,10 @@ async def handle_notification_error(exception, job, job_controller):
 
 
 async def main():
+    address = os.environ.get("ZEEBE_ADDRESS", "localhost:26500")
+    logger.info("Connecting to local Camunda 8 Run at %s", address)
     channel = create_insecure_channel(
-        grpc_address="localhost:26500"
+        grpc_address=address
     )
 
     worker = ZeebeWorker(channel)
@@ -477,4 +482,3 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
-

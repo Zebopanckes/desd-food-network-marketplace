@@ -1,9 +1,12 @@
-
-import asyncio
 import argparse
+import asyncio
+import os
 import uuid
 
+from dotenv import load_dotenv
 from pyzeebe import ZeebeClient, create_insecure_channel
+
+load_dotenv()
 
 
 async def main():
@@ -28,8 +31,9 @@ async def main():
 
     args = parser.parse_args()
 
+    address = os.environ.get("ZEEBE_ADDRESS", "localhost:26500")
     channel = create_insecure_channel(
-        grpc_address="localhost:26500"
+        grpc_address=address
     )
 
     client = ZeebeClient(channel)
