@@ -15,8 +15,6 @@ A high-level model of the whole enterprise in the Bristol Regional Food Network 
 
 It should also line up with the stakeholder goals and dependencies in our analysis and i* models. Detailed gateways, forms and exception paths belong in the operational BPMN (Sprint 2), not here.
 
-ADD A FILES SECTION HERE EXPLAINING WHAT EACH ONE IS 
-
 ## How the model should be structured
 
 | Element          | What it shows                                                                                                                                                                        |
@@ -43,7 +41,7 @@ Use case 2: customer multi-vendor order, checkout and payment. Both functionalit
 - Pools for actors, lanes for organisational functions
 - External services shown as collapsed pools with message flows
 - Message flows between pools; sequence flows within a pool
-- The Customers process is marked executable only so Camunda validation passes. The model is not meant to be run
+- All three processes (`Customers`, `Producers`, `Marketplace`) in `bristol-regional-food-network-strategic.bpmn` are non-executable (`isExecutable="false"`). This is a strategic model and is not meant to be run
 
 ## Checklist before review
 

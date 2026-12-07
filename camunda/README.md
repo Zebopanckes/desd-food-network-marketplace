@@ -18,11 +18,13 @@ Detailed end-to-end BPMN models for the two agreed major functionalities (Sprint
 
 For manual worker commands, macOS/Linux steps, or weekly settlement testing, see [services/README.md](../services/README.md).
 
-## Running in Camunda (Play / Test mode)
+## Running in Camunda (Play / Test mode — optional manual walkthrough)
+
+As an alternative to running the local Python workers (`services/f1_worker.py` and `services/f2_worker.py`, launched via `start.bat` against local Camunda 8 Run), you can step through the processes manually in Web Modeler Play/Test mode.
 
 Upload both folders' BPMNs, forms and DMN into one Web Modeler project. For the checkout-to-payment handoff, deploy both processes to the same Camunda 8.9 cluster and default tenant, with the built-in Message Send connector enabled. The forms and the DMN are linked by ID (`formId`, `decisionId`) and must also be deployed.
 
-Example data supplies suggested variables when you manually start instances, complete jobs or publish messages in Play/Test. It does not implement the custom service-task workers or automatically publish payment responses. Outside Play/Test, those job types still need their external implementations; no runner or workers are included here.
+In Play/Test mode, example data supplies suggested variables when you manually start instances, complete jobs or publish messages, instead of using the external Python Zeebe workers in `services/`.
 
 ### Order and checkout
 
