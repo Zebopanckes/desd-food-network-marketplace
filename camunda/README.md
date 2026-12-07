@@ -2,6 +2,22 @@
 
 Detailed end-to-end BPMN models for the two agreed major functionalities (Sprint 2).
 
+## How to run (Local Camunda 8 Run + Python workers)
+
+1. **Download Camunda 8 Getting Started**: Download and unzip the **Camunda 8 Getting Started** bundle (includes **Camunda 8 Run** and **Desktop Modeler**).
+2. **Start Camunda 8 Run**: Run `camunda-start.bat` (Windows) or `./camunda-start.sh` (macOS/Linux) from the extracted bundle so Zeebe is listening on `localhost:26500` and Operate/Tasklist on `http://localhost:8080` (`demo` / `demo`).
+3. **Deploy the models**: In Desktop Modeler, open and deploy all BPMNs, DMN, and Forms from `camunda/order-checkout/` and `camunda/payment-processing/` to `http://localhost:26500` (No Auth).
+4. **Run `start.bat`**: From the repository root on Windows, double-click `start.bat` or run `.\start.bat` in a terminal.
+
+### What `start.bat` runs
+
+- Sets up `services\.venv` and installs `services\requirements.txt` automatically on first run.
+- Starts both Python job workers in separate windows: `f1_worker.py` (Order & Checkout) and `f2_worker.py` (Payment & Settlement).
+- Opens **Operate** (`http://localhost:8080/operate`) and **Tasklist** (`http://localhost:8080/tasklist`) in your browser.
+- Launches an interactive demo menu (`1`–`9`) that runs `start_checkout.py` and `start_payment.py` scenarios (happy path, stock shortage, order retry, multi-vendor basket, payment decline/retry/timeout, and notification failure). Press `0` to exit the menu while leaving the worker windows running.
+
+For manual worker commands, macOS/Linux steps, or weekly settlement testing, see [services/README.md](../services/README.md).
+
 ## Running in Camunda (Play / Test mode)
 
 Upload both folders' BPMNs, forms and DMN into one Web Modeler project. For the checkout-to-payment handoff, deploy both processes to the same Camunda 8.9 cluster and default tenant, with the built-in Message Send connector enabled. The forms and the DMN are linked by ID (`formId`, `decisionId`) and must also be deployed.

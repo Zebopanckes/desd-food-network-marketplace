@@ -8,11 +8,11 @@ Case study: Bristol Regional Food Network digital marketplace.
 
 Roles are flexible and reviewed each sprint.
 
-| Member | Role |
-|---|---|
-| Alec Brothwood | Coordinator |
-| Ashley Shoniwa | Modelling lead |
-| Okan Kaynak | Automation lead |
+| Member            | Role                      |
+| ----------------- | ------------------------- |
+| Alec Brothwood    | Coordinator               |
+| Ashley Shoniwa    | Modelling lead            |
+| Okan Kaynak       | Automation lead           |
 | Bartek Markiewicz | Analysis and quality lead |
 
 ## Project management
@@ -22,15 +22,14 @@ Roles are flexible and reviewed each sprint.
 
 ## Repository structure
 
-| Folder | Contents |
-|---|---|
-| docs/ | Analysis notes, stakeholder analysis, LESP notes, meeting minutes, project management evidence |
-| i-star/ | i* Strategic Dependency and Strategic Rationale models |
-| bpmn-strategic/ | Strategic-level BPMN model of the enterprise |
-| bpmn-operational/ | Operational BPMN models for the two agreed functionalities |
-| camunda/ | Executable Camunda BPMN, Forms and run instructions |
-| services/ | Service-task code and mock or sandbox external services |
-| traceability/ | Traceability from stakeholder goals to BPMN to Camunda |
+| Folder          | Contents                                                                                       |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| docs/           | Analysis notes, stakeholder analysis, LESP notes, meeting minutes, project management evidence |
+| i-star/         | i* Strategic Dependency and Strategic Rationale models                                         |
+| bpmn-strategic/ | Strategic-level BPMN model of the enterprise                                                   |
+| camunda/        | Executable Camunda operational BPMNs for both functionalities, Forms and run instructions      |
+| services/       | Service-task code and mock or sandbox external services                                        |
+| traceability/   | Traceability from stakeholder goals to BPMN to Camunda                                         |
 
 ## How to run
 
