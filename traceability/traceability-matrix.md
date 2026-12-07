@@ -4,19 +4,22 @@ Traces i* (SD and SR) to the strategic BPMN, the two operational BPMN models and
 
 - The first column uses element names from the i* models. Dependencies are written as depender to dependee, with the dependum (name from the SD) and its type.
 - Strategic BPMN names are taken from `bpmn-strategic/bristol-regional-food-network-strategic.bpmn`.
-- Operational BPMN: F1 = `bpmn-operational/order-checkout/functionality-1-order-and-checkout.bpmn.bpmn`, F2 = `bpmn-operational/payment-processing/functionality-2-payment-and-settlement.bpmn.bpmn`.
-- Camunda implementation = what is executable in the same files (job types, forms, DMN, message correlation, FEEL).
+- Operational BPMN: F1 = `camunda/order-checkout/functionality-1-order-and-checkout.bpmn`, F2 = `camunda/payment-processing/functionality-2-payment-and-settlement.bpmn`.
+- Camunda implementation = what is executable in the BPMN/DMN/Form files together with the Python Zeebe workers in `services/`.
 - "Not modelled" means the element belongs to a use case outside the two selected functionalities (Use Case 2 only).
 
 ## Camunda artefacts
 
 | Artefact | File | Used by |
 | --- | --- | --- |
-| Executable process F1 (`Marketplace Order and Checkout (Functionality 1)`) | `bpmn-operational/order-checkout/functionality-1-order-and-checkout.bpmn.bpmn` | Checkout |
-| DMN `Check Stock Availability` (id `check-stock-availability`, hit policy First, simulated stock) | `bpmn-operational/order-checkout/decision-check-stock-availability.dmn` | F1 business rule task `Check stock availability` |
-| Forms `form-review-and-confirm-order`, `form-inform-and-amend-basket`, `form-remove-or-replace-product` | `bpmn-operational/order-checkout/` | F1 user tasks |
-| Executable process F2 (`Marketplace Payment and Settlement (Functionality 2)`) | `bpmn-operational/payment-processing/functionality-2-payment-and-settlement.bpmn.bpmn` | Payment and settlement |
-| Forms `form-retry-or-cancel-payment`, `form-review-failed-settlement` | `bpmn-operational/payment-processing/` | F2 user tasks |
+| Executable process F1 (`Marketplace Order and Checkout (Functionality 1)`) | `camunda/order-checkout/functionality-1-order-and-checkout.bpmn` | Checkout |
+| DMN `Check Stock Availability` (id `check-stock-availability`, hit policy First, simulated stock) | `camunda/order-checkout/decision-check-stock-availability.dmn` | F1 business rule task `Check stock availability` |
+| Forms `form-review-and-confirm-order`, `form-inform-and-amend-basket`, `form-remove-or-replace-product` | `camunda/order-checkout/` | F1 user tasks |
+| F1 job worker & checkout trigger script | `services/f1_worker.py`, `services/start_checkout.py` | F1 service tasks & `Customer order placed` start event |
+| Executable process F2 (`Marketplace Payment and Settlement (Functionality 2)`) | `camunda/payment-processing/functionality-2-payment-and-settlement.bpmn` | Payment and settlement |
+| Forms `form-retry-or-cancel-payment`, `form-review-failed-settlement` | `camunda/payment-processing/` | F2 user tasks |
+| F2 job worker & payment/settlement trigger script | `services/f2_worker.py`, `services/start_payment.py` | F2 service tasks & `Payment requested` / `Weekly settlement due` events |
+| Local demo launcher | `start.bat` | Starts F1 & F2 workers, opens Camunda Operate and Tasklist, and provides demo presets |
 
 ## 1. Actors
 
@@ -101,5 +104,4 @@ These are in the strategic BPMN but outside the two selected functionalities, an
 - `External Stock Service (Inventory API)` appears in F1 and F2 but not in the strategic BPMN or the i* models.
 - Naming differences: pool `Payment service` (strategic) against `Payment Service` (F2 and i*); F1 pool `Payment and Settlement (Functionality 2)`.
 - Commission is calculated per payment in F2 (`Calculate 5% commission`), while the i* and strategic BPMN describe it at weekly settlement.
-- `bpmn-operational/payment-processing/functionality-2-payment-and-settlement.bpmn.png` was last updated before the latest F2 change and should be regenerated. F1 has no exported image.
-- All service tasks except the F1 business rule task, the F2 script tasks and the Message Send connector still need job workers or Play/Test completion. Stock data and payment results are simulated for Sprint 2.
+- All F1 and F2 service tasks are now implemented as Python Zeebe job workers (`services/f1_worker.py` and `services/f2_worker.py`, launched via `start.bat`) running against local Camunda 8 Run; stock availability (DMN) and external payment/settlement responses remain simulated for Task 1.
