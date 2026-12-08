@@ -1,7 +1,4 @@
-
 # Legal
-
-## GDPR
 
 ## UK GDPR & Data Protection Act 2018
 
@@ -10,38 +7,35 @@
 - **Storage limitation (Article 5(1)(e)):** A retention policy is required to define how long completed and cancelled order records are kept before anonymisation or deletion.
 - **Data subject rights (Articles 15 & 17):** Customers must be able to request access to their personal data or request erasure (right to be forgotten) from the platform.
 
-## Financial regulation & PCI-DSS
+## Financial Regulation & PCI-DSS
 
-- external payment processor, details are never stored or transported in plain text as shown in Functionality 2, Customer depends on Marketplace for 'secure payment' in I* dependency
+- External payment processor: card details are never stored or transported in plain text, as shown in Functionality 2; the Customer depends on the Marketplace for "secure payment" in the I* dependency model.
 
-## Consumer rights (Consumer Rights Act 2015, Consumer Contracts Regulation)
+## Consumer Rights (Consumer Rights Act 2015, Consumer Contracts Regulations 2013)
 
-- Transpartent order review, function 1 'review and confirm order'
-  - if there's unavailable stock in the customers order they get notified before payment and are able to amends their basket - 'stock shortage detected' process in F1
-- customers are able to submit a food quality concern as shown in the strategic BPMN
-- Customer depends on Producer for "safe, accurate local produce and fullfilment" shown in I* Dependency
+- Transparent order review in Functionality 1 (`review and confirm order`):
+  - If there is unavailable stock in the customer's order, they are notified before payment and are able to amend their basket (`stock shortage detected` process in F1).
+- Customers are able to submit a food quality concern, as shown in the strategic BPMN.
+- The Customer depends on the Producer for "safe, accurate local produce and fulfilment", as shown in the I* dependency model.
 
-## UK Food Information Regulation 2014
+## UK Food Information Regulations 2014
 
-- allergen information - Marketplace depends on Producer for "accurate stock and allergen info" in I* dependency
-- 
+- Allergen information: the Marketplace depends on the Producer for "accurate stock and allergen info" in the I* dependency model.
 
 ## Producer Settlement & Financial Auditability
 
 - **Weekly settlement audit trail:** Functionality 2 (`Record pending settlements` and weekly settlement batching) records each producer's net share after the 5% commission and maintains an auditable history in Camunda Operate to support producer tax and accounting obligations, with manual follow-up escalation (`flag-settlement-manual-followup`) if a payout fails.
 
-# ethical and social
+# Ethical and Social
 
-- reducing food miles
-- giving customers a choice in camunda forms in terms of stock shortages or failed payments
-- helping potentially volnuerable people via working with local support groups
-- helping to grow the local economy via working with small local businesses
-- growing the local economy via multi-vendor checkouts and connecting local producers to the marketplace - F1 'split into producer-specific order requirements', "buy local products conveniently" in I* rationale
-- Supporting producers with limited technical skills - Producer required a "Simple listing and inventory tool" from the Marketplace in I* rationale
-- Commission Fairness: 5% commission calculation and transparency to producers (F2 Calculate 5% commission), linked to the Producer fair-income vs low-admin tensions modelled in our i* SR model.
-- transparent disclosure of AI-assisted code
-
----
+- Reducing food miles.
+- Giving customers a choice in Camunda forms regarding stock shortages or failed payments.
+- Helping potentially vulnerable people by working with local support groups.
+- Helping to grow the local economy by working with small local businesses.
+- Growing the local economy via multi-vendor checkouts and connecting local producers to the marketplace (F1 `split into producer-specific order requirements`; "buy local products conveniently" in the I* rationale model).
+- Supporting producers with limited technical skills: the Producer requires a "Simple listing and inventory tool" from the Marketplace in the I* rationale model.
+- **Commission fairness:** 5% commission calculation and transparency to producers (F2 `Calculate 5% commission`), linked to the Producer fair-income vs low-admin tensions modelled in our I* SR model.
+- Transparent disclosure of AI-assisted code.
 
 # Professional
 
@@ -63,11 +57,10 @@
 - PCI Security Standards Council (2022) *Payment Card Industry (PCI) Data Security Standard: Requirements and Testing Procedures, Version 4.0*. Available at: https://www.pcisecuritystandards.org/document_library/ (Accessed: 4 December 2026).
 - *UK General Data Protection Regulation* (2018) (Retained EU Regulation 2016/679). Available at: https://www.legislation.gov.uk/eur/2016/679/contents (Accessed: 4 December 2026).
 
-**read the laws a bit, write better points
-** ref the regulations
+- **TODO:** Read the laws a bit and write better points.
+- **TODO:** Reference the regulations.
 
-## For the slides:
+## For the Slides
 
-* Keep them clean and scannable, 1 slide each for legal, ethical & social, professional, and the referrences.
-* a 3 column table: (issue | i*/BPMN link | implementation descision) with fuller details in speaker notes or in a slide next to it maybe.
-*
+- Keep them clean and scannable: 1 slide each for Legal, Ethical & Social, Professional, and References.
+- Use a 3-column table (`issue | I*/BPMN link | implementation decision`) with fuller details in speaker notes or on an adjacent slide.
