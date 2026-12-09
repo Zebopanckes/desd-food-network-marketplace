@@ -20,5 +20,3 @@ Bartek: your part needs a small tweak. At the moment every customer goes through
 Stakeholder analysis: I'll do this with Bartek. Only the processes table, the payment and certification entries and the assumptions matter for Sprint 1.
 
 Okan: you don't need to wait for the analysis. Scope the two functionalities, checkout and order processing, payment processing and settlement now, and Ash can help.
-
-[s]()
