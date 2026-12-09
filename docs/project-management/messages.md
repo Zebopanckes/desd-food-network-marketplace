@@ -44,22 +44,27 @@ Coordinated the Sprint 1 review recording session with a shared presentation and
 Checkpoint tomorrow. Where we are / what to work on now (Sprint 2 deadline 19th Nov):
 
 Bartek
+
 - SCRUM-26 (SD model, due Wed 11): finish and push to `i-star/`
 - Then SCRUM-31 (Camunda user tasks and forms, due 17th). Start looking at it once the SD is done
 
 Okan
+
 - SCRUM-29 (SR model, due Wed 11): review Alec's semi-finished version
 - SCRUM-28 (Operational BPMN: Payment & Settlement, due Fri 13): start now
 
 Ashley
+
 - SCRUM-27 (Operational BPMN: Checkout & Order Processing, due Fri 13): keep going
 - Then SCRUM-34 (service tasks, variables, gateways, due 17th)
 
 Alec
+
 - SCRUM-30 traceability: first two columns done, ops BPMN + Camunda columns to fill once your BPMNs are in
 - SCRUM-32 (initial Camunda processes) and SCRUM-33 (evidence/review readiness) after that
 
 By tomorrow, please:
+
 - Push whatever you have, even if it's rough (with the `SCRUM-X` key in the commit)
 - Be ready to say in 1–2 lines: where you're at, what's blocking you, what's next
 
@@ -67,11 +72,11 @@ To agree tomorrow: producer notification timing. I suggest after payment succeed
 
 #### 13/11/2026 Alec sent this message on WhatsApp:
 
-I'm going to start the operational BPMN for Functionality 1 — if you've done anything for it yet Ash, push it, otherwise I'll finish it today.
+I'm going to start the operational BPMN for Functionality 1. If you've done anything for it yet Ash, push it, otherwise I'll finish it today.
 
 Bartek, can you push the updated i* dependency model without the areas around the actors and tidy up the layout.
 
-Okan, I'll review the BPMN you're doing — push anything if you've done more.
+Okan, I'll review the BPMN you're doing, push anything if you've done more.
 
 Please get this done ASAP as we still have the Sprint 2 video to record and submit.
 
@@ -88,6 +93,7 @@ I've linked the Camunda project with the `camunda/` folder in the repository. On
 Tested both F1 and F2 workers and merged them into a `start.bat` launcher that starts the F1 and F2 workers in PowerShell windows and gives options 1–9 for different demo scenarios.
 
 Remaining items for Task 1 (deadline 10th December):
+
 - Bartek: LESP evaluation slides (`SCRUM-40`)
 - Ashley: review the traceability matrix against all diagrams to make sure everything lines up
 - Group: complete and sign off the Contribution Matrix
